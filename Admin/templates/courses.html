@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->   
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+    <style>
+     :root {
+            --primary-color: #60a5fa; /* Light blue for primary actions */
+            --secondary-color: #1e40af; /* Darker blue for backgrounds */
+            --accent-color: #000000; /* Black replacing yellow for highlights */
+            --text-color: #1f2937; /* Dark gray for text */
+            --light-bg: #f0f9ff; /* Very light blue background */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand h1 {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .jumbotron {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 3rem 1rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+
+        .jumbotron h1 {
+            color: var(--white);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-form {
+            margin: 20px auto;
+            max-width: 700px;
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-form input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            outline: none;
+        }
+
+        .search-form button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-form button:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+        }
+
+        .filter-toggle {
+            display: block;
+            margin: 20px auto;
+            max-width: 700px;
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .filter-toggle:hover {
+            background-color: #3b82f6;
+        }
+
+        .category-section {
+            margin: 20px auto;
+            max-width: 700px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+
+        .category-section h4 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .category-list label {
+            color: var(--text-color);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-list input[type="checkbox"] {
+            accent-color: var(--primary-color);
+        }
+
+        .submit-button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: #3b82f6;
+        }
+
+        .news_section_2 {
+            padding: 20px 0;
+        }
+
+        .box_main_1 {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .box_main_1:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .box_main_1 h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .box_main_1 p {
+            color: var(--text-color);
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: #0a0700;
+        }
+
+        .btn-primary.logout {
+            background-color: #ef4444;
+        }
+
+        .btn-primary.logout:hover {
+            background-color: #dc2626;
+        }
+        .active{
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg  navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{% url 'home' %}" class="nav-item nav-link active">Home</a>
+                    <a href="{% url 'courses' %}" class="nav-item nav-link">Courses</a>
+                    <a href="{% url 'get_quiz' %}" class="nav-item nav-link">Quiz</a>
+                    <a href="{% url 'tutor_view' %}" class="nav-item nav-link">Tutors</a>
+                <a href="/requestsPoint" class="nav-item nav-link">Requests</a>
+   <a href="/paymentsView" class="nav-item nav-link">Payments</a>
+
+
+                    <a href="{% url 'recommend' %}" class="nav-item nav-link">Recommendation</a>
+                    
+                </div>
+                <a href="{% url 'custom_logout' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block" style="width: fit-content;border-radius: 5px;background-color: #000;">Logout</a>
+         
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Header Start -->
+    <div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom" style="margin-bottom: 90px;">
+        <h1>Course Details</h1>
+        <!-- Search Form -->
+        <form class="search-form" method="GET" action="{% url 'courses' %}">
+            <input type="text" name="q" placeholder="Search courses..." value="{{ search_query }}">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        <!-- Filter Toggle Button -->
+        <button class="filter-toggle" onclick="toggleFilters()">Show Filters</button>
+        <!-- Category Filter Form -->
+        <form class="category-section" method="GET" action="{% url 'courses' %}">
+            <input type="hidden" name="q" value="{{ search_query }}">
+            {% if distinct_cnames %}
+            <h4>Course Names</h4>
+            <div class="category-list">
+                {% for cname in distinct_cnames %}
+                <label>
+                    <input type="checkbox" name="cname" value="{{ cname.cname }}"
+                           {% if cname.cname in selected_cnames %}checked{% endif %}>
+                    {{ cname.cname }}
+                </label>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if distinct_addresses %}
+            <h4>Addresses</h4>
+            <div class="category-list">
+                {% for address in distinct_addresses %}
+                <label>
+                    <input type="checkbox" name="address" value="{{ address.address }}"
+                           {% if address.address in selected_addresses %}checked{% endif %}>
+                    {{ address.address }}
+                </label>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if distinct_cnames or distinct_addresses %}
+            <button type="submit" class="submit-button">Apply Filters</button>
+            {% endif %}
+        </form>
+        <!-- Course Results -->
+        <div class="news_section_2 layout_padding">
+            <div class="row">
+                {% for course in courses %}
+                <div class="col-sm-4" style="padding-top: 10px;">
+                    <div class="box_main_1">
+                        <div class="p-3">
+                            <h4>Course</h4>
+                            <p>COURSE NAME: {{ course.cname }}</p>
+                            <p>COURSE ID: {{ course.cid }}</p>
+                            <p>Tutor Address: {{ course.address }}</p>
+                            <p>COST: {{ course.cost }}</p>
+                            <p>Duration: {{ course.duration }}</p>
+                            <p>Start Date: {{ course.startDate }}</p>
+                            <p>End Date: {{ course.endDate }}</p>
+                            <div style="display: flex;grid-template-columns: repeat(2,1fr);gap:20px;">
+                                <a href="{% url 'payment' course.cid %}" type="button" class="btn btn-primary">PAYMENT</a>
+                                <a href="{% url 'upi' course.cid %}" type="button" class="btn btn-primary">UPI</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p style="text-align: center; color: var(--text-color);">No courses found matching your search.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- JavaScript for Toggling Filters -->
+    <script>
+        function toggleFilters() {
+            const filterSection = document.querySelector('.category-section');
+            const toggleButton = document.querySelector('.filter-toggle');
+            filterSection.classList.toggle('active');
+            toggleButton.textContent = filterSection.classList.contains('active') ? 'Hide Filters' : 'Show Filters';
+        }
+    </script>
+</body>
+</html>

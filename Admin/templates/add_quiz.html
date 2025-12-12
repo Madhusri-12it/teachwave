@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+            font-family: 'Inter', 'Roboto', sans-serif;
+            background-color: #e0f2fe; /* Light blue background */
+            color: #1e3a8a; /* Darker blue for text */
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background: linear-gradient(180deg, #60a5fa, #3b82f6); /* Light blue gradient */
+            color: white;
+            transition: transform 0.3s ease-in-out;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 1000;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: #3b82f6; /* Slightly darker light blue */
+            font-weight: 600;
+            font-size: 1.6rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+
+        #sidebar ul li a {
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none; /* Remove underline */
+            transition: background 0.2s ease, padding-left 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        #sidebar ul li a i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        #sidebar ul li a:hover,
+        #sidebar ul li a.active {
+            background: #bfdbfe; /* Very light blue for hover/active */
+            padding-left: 25px;
+            color: #1e3a8a;
+            text-decoration: none; /* Ensure no underline on hover/active */
+            transform: scale(1.02);
+        }
+
+        #sidebar ul li a::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: -120px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3b82f6; /* Light blue tooltip */
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            z-index: 1001;
+        }
+
+        #sidebar ul li a:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Content */
+        #content {
+            width: 100%;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            margin: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease-in-out;
+            background-image: linear-gradient(45deg, #e0f2fe 25%, #dbeafe 25%, #dbeafe 50%, #e0f2fe 50%, #e0f2fe 75%, #dbeafe 75%, #dbeafe); /* Light blue pattern */
+            background-size: 4px 4px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #content h1, #content h2 {
+            font-weight: 600;
+            color: #1e3a8a; /* Darker blue for headings */
+            text-align: center;
+        }
+
+        #content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #content h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Navbar */
+        nav.navbar {
+            background: linear-gradient(90deg, #60a5fa, #bfdbfe); /* Light blue gradient */
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-brand h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            transition: transform 0.2s ease;
+        }
+
+        .navbar-brand h1:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            color: #dbeafe; /* Very light blue for icon */
+        }
+
+        .btn-primary {
+            background-color: #60a5fa; /* Light blue button */
+            border-color: #60a5fa;
+            padding: 12px 24px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            text-decoration: none; /* Remove underline for logout button */
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+            border-color: #3b82f6;
+            transform: scale(1.05);
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+
+        #sidebarCollapse {
+            background-color: #60a5fa; /* Light blue button */
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #sidebarCollapse:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+            transform: scale(1.05);
+        }
+
+        /* Quiz Form Styles */
+        .admin-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1e3a8a; /* Darker blue for labels */
+            font-size: 1rem;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input[type="text"]:focus {
+            outline: none;
+            border-color: #60a5fa; /* Light blue on focus */
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+        }
+
+        .form-group input[type="text"]:valid {
+            border-color: #22c55e;
+        }
+
+        .form-group input[type="text"]:invalid:not(:placeholder-shown) {
+            border-color: #ef4444;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 12px;
+            bottom: 10%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        /* Question Block Styles */
+        .question-block {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #dbeafe; /* Light blue background */
+            transition: transform 0.2s ease;
+        }
+
+        .question-block:hover {
+            transform: scale(1.01);
+        }
+
+        .question-block h3 {
+            font-size: 1.4rem;
+            color: #1e3a8a; /* Darker blue for headings */
+            margin-bottom: 15px;
+        }
+
+        .options-block {
+            margin-top: 15px;
+        }
+
+        .options-block h4 {
+            font-size: 1.2rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        .option label {
+            font-weight: 500;
+            color: #1e3a8a;
+            font-size: 0.95rem;
+            min-width: 70px;
+        }
+
+        .option input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .option input[type="radio"] {
+            margin-left: 10px;
+        }
+
+        /* Buttons */
+        button[type="button"],
+        button[type="submit"] {
+            background-color: #60a5fa; /* Light blue button */
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        button[type="button"]:hover,
+        button[type="submit"]:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+            transform: scale(1.02);
+        }
+
+        button[type="button"] {
+            margin-top: 20px;
+            width: auto;
+        }
+
+        button[type="submit"] {
+            margin-top: 30px;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #60a5fa; /* Light blue spinner */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            z-index: 1002;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-250px);
+                position: fixed;
+                height: 100vh;
+                z-index: 1000;
+            }
+
+            #sidebar.active {
+                transform: translateX(0);
+            }
+
+            #content {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .admin-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .option {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .option input[type="text"] {
+                width: 100%;
+            }
+
+            #sidebarCollapse {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0"></div>
+                <a href="{% url 'custom_logout' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block">Logout</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <div class="wrapper">
+        <!-- Sidebar Start -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="{% url 'add_course' %}" data-tooltip="Add a new course"><i class="fas fa-plus-circle mr-2"></i>Add Course</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_course' %}" data-tooltip="View all courses"><i class="fas fa-eye mr-2"></i>View Course</a>
+                </li>
+                <li>
+                    <a href="{% url 'add_quiz' %}" data-tooltip="Create new quizzes" class="active"><i class="fas fa-question-circle mr-2"></i>Add Quizzes</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_results' %}" data-tooltip="Check student performance"><i class="fas fa-chart-line mr-2"></i>View Student Results</a>
+                </li>
+                                     <li>
+                    <a href="/listOfTutor" data-tooltip="Check student performance"><i class="fas fa-chart-line"></i>Tutors</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_payment' %}" data-tooltip="Review payment details"><i class="fas fa-dollar-sign mr-2"></i>View Payments</a>
+                </li>
+            </ul>
+        </nav>
+        <!-- Sidebar End -->
+
+        <!-- Page Content Start -->
+        <div id="content">
+            <button type="button" id="sidebarCollapse" class="btn btn-primary d-block d-lg-none mb-4">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="loading-spinner"></div>
+            <div class="success-message">Quiz added successfully!</div>
+            <h2>Welcome to the Admin Panel</h2>
+            <div class="admin-container">
+                <h1>Add New Quiz</h1>
+                <form method="post" action="{% url 'add_quiz' %}">
+                    {% csrf_token %}
+                    <!-- Quiz Information -->
+                    <div class="form-group">
+                        <label for="quiz_name">Category Name:<span style="color: #ef4444; font-size: 0.9rem; margin-left: 4px;">*</span></label>
+                        <i class="fas fa-book"></i>
+                        <input type="text" id="quiz_name" name="quiz_name" placeholder="Enter category name" required>
+                    </div>
+                    <!-- Questions and Options -->
+                    <h2>Questions</h2>
+                    <div id="questions-container">
+                        <div class="question-block" id="question_1">
+                            <h3>Question 1</h3>
+                            <div class="form-group">
+                                <label>Question Text:<span style="color: #ef4444; font-size: 0.9rem; margin-left: 4px;">*</span></label>
+                                <i class="fas fa-question"></i>
+                                <input type="text" name="question_text_1" placeholder="Enter question text" required>
+                            </div>
+                            <div class="options-block">
+                                <h4>Options</h4>
+                                <div class="option">
+                                    <label>Option 1:</label>
+                                    <input type="text" name="option_text_1_1" placeholder="Enter option 1" required>
+                                    <label><input type="radio" name="correct_option_1" value="1" required> Correct</label>
+                                </div>
+                                <div class="option">
+                                    <label>Option 2:</label>
+                                    <input type="text" name="option_text_1_2" placeholder="Enter option 2" required>
+                                    <label><input type="radio" name="correct_option_1" value="2"> Correct</label>
+                                </div>
+                                <div class="option">
+                                    <label>Option 3:</label>
+                                    <input type="text" name="option_text_1_3" placeholder="Enter option 3">
+                                    <label><input type="radio" name="correct_option_1" value="3"> Correct</label>
+                                </div>
+                                <div class="option">
+                                    <label>Option 4:</label>
+                                    <input type="text" name="option_text_1_4" placeholder="Enter option 4">
+                                    <label><input type="radio" name="correct_option_1" value="4"> Correct</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Button to add more questions dynamically -->
+                    <button type="button" onclick="addQuestion()">Add Another Question</button>
+                    <button type="submit">Create Quiz</button>
+                </form>
+            </div>
+        </div>
+        <!-- Page Content End -->
+    </div>
+
+    <!-- jQuery, Popper.js, Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDuMxtL47ImkLk+O1poLLdX5U1pEODtQYfhFLrN+69iJFqgzP1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B5cddQ1PZEKxOEAOS1XZMF7mE5lz7FwCqI1mOGw2s0gn9dIccI0xZrCjgPd3E7Bj" crossorigin="anonymous"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Sidebar toggle
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+                $('#content').toggleClass('active');
+            });
+
+            // Add active class to sidebar links on click
+            $('#sidebar ul li a').on('click', function () {
+                $('#sidebar ul li a').removeClass('active');
+                $(this).addClass('active');
+                $('.loading-spinner').fadeIn(200).delay(500).fadeOut(200);
+            });
+
+            // Auto-collapse sidebar on mobile view
+            if ($(window).width() <= 768) {
+                $('#sidebar').addClass('active');
+            }
+
+            // Handle window resize for responsive sidebar
+            $(window).on('resize', function () {
+                if ($(window).width() > 768) {
+                    $('#sidebar').removeClass('active');
+                    $('#content').removeClass('active');
+                }
+            });
+
+            // Simulate page load animation
+            $('#content').css('opacity', 0).animate({ opacity: 1 }, 500);
+
+            // Form submission handling
+            $('form').on('submit', function (e) {
+                e.preventDefault(); // Prevent actual submission for demo
+                $('.loading-spinner').fadeIn(200);
+                setTimeout(() => {
+                    $('.loading-spinner').fadeOut(200);
+                    $('.success-message').fadeIn(200).delay(2000).fadeOut(200);
+                }, 1000);
+            });
+
+            // Real-time form validation
+            $('input[type="text"]').on('input', function () {
+                if ($(this).is(':valid')) {
+                    $(this).css('border-color', '#22c55e');
+                } else if ($(this).val() !== '') {
+                    $(this).css('border-color', '#ef4444');
+                } else {
+                    $(this).css('border-color', '#d1d5db');
+                }
+            });
+        });
+
+        // JavaScript to dynamically add more questions
+        let questionCount = 1;
+
+        function addQuestion() {
+            questionCount++;
+            const questionsContainer = document.getElementById('questions-container');
+            const newQuestion = document.createElement('div');
+            newQuestion.className = 'question-block';
+            newQuestion.id = `question_${questionCount}`;
+            newQuestion.innerHTML = `
+                <h3>Question ${questionCount}</h3>
+                <div class="form-group">
+                    <label>Question Text:<span style="color: #ef4444; font-size: 0.9rem; margin-left: 4px;">*</span></label>
+                    <i class="fas fa-question"></i>
+                    <input type="text" name="question_text_${questionCount}" placeholder="Enter question text" required>
+                </div>
+                <div class="options-block">
+                    <h4>Options</h4>
+                    ${[1, 2, 3, 4].map(optionNum => `
+                        <div class="option">
+                            <label>Option ${optionNum}:</label>
+                            <input type="text" name="option_text_${questionCount}_${optionNum}" placeholder="Enter option ${optionNum}" ${optionNum <= 2 ? 'required' : ''}>
+                            <label><input type="radio" name="correct_option_${questionCount}" value="${optionNum}" ${optionNum === 1 ? 'required' : ''}> Correct</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            questionsContainer.appendChild(newQuestion);
+        }
+    </script>
+</body>
+</html>

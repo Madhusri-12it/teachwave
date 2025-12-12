@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoring Platform</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+        
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            height: 300px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #3498db;
+            margin-top: 0;
+        }
+        
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .features {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .features li {
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+        
+        .user-card {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .tutor-card {
+            border-top: 5px solid #e74c3c;
+        }
+        
+        .admin-card {
+            border-top: 5px solid #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="margin-bottom: 100px;">Welcome To TeachWave <br>
+    Learn Locally Grow Globally</h1>        
+        <div class="cards-container">
+            <!-- User Card -->
+            <div class="card user-card" onclick="window.location.href='/register'">
+                <h2>Student Portal</h2>
+                <p>Access tutoring services in your area</p>
+                <div class="features">
+                    <ul>
+                        <li>Register/Login</li>
+                        <li>Select Location</li>
+                        <li>View Tutors</li>
+                        <li>Connect with Tutors</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tutor Card -->
+            <div class="card tutor-card" onclick="window.location.href='/tutor'">
+                <h2>Tutor Portal</h2>
+                <p>Manage your tutoring connections</p>
+                <div class="features">
+                    <ul>
+                        <li>Register/Login</li>
+                        <li>Manage Connections</li>
+                        <li>View Student Requests</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Admin Card -->
+            <div class="card admin-card" onclick="window.location.href='/admin_login'">
+                <h2>Admin Portal</h2>
+                <p>Manage platform users and tutors</p>
+                <div class="features">
+                    <ul>
+                        <li>Login</li>
+                        <li>View/Manage Tutors</li>
+                        <li>View Users</li>
+                        <li>Platform Analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

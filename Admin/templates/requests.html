@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave - My Requests</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #60a5fa;
+            --secondary-color: #1e40af;
+            --accent-color: #000000;
+            --text-color: #1f2937;
+            --light-bg: #f0f9ff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand h1 {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .jumbotron {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 3rem 1rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .request-section {
+            text-align: center;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .request-header {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .request-list {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .request-item {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .request-item:last-child {
+            border-bottom: none;
+        }
+
+        .request-item p {
+            margin: 8px 0;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .request-item p strong {
+            color: var(--secondary-color);
+        }
+
+        .status-pending {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .status-accepted {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .status-rejected {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333;
+        }
+
+        .btn-primary.logout {
+            background-color: #ef4444;
+        }
+
+        .btn-primary.logout:hover {
+            background-color: #dc2626;
+        }
+
+        .nav-item.nav-link.active {
+            color: #000 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="{% url 'home' %}" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{% url 'home' %}" class="nav-item nav-link">Home</a>
+                    <a href="{% url 'courses' %}" class="nav-item nav-link">Courses</a>
+                    <a href="{% url 'get_quiz' %}" class="nav-item nav-link">Quiz</a>
+                    <a href="{% url 'tutor_view' %}" class="nav-item nav-link">Tutors</a>
+                           <a href="/requestsPoint" class="nav-item nav-link">Requests</a>
+       <a href="/paymentsView" class="nav-item nav-link">Payments</a>
+
+                    <a href="{% url 'recommend' %}" class="nav-item nav-link">Recommendation</a>
+                </div>
+                <a href="{% url 'custom_logout' %}"
+                    class="btn btn-primary py-2 px-4 d-none d-lg-block logout">Logout</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Request List -->
+    <div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom" style="margin-bottom: 90px;">
+        <div class="request-section">
+            <h1 class="request-header">My Requests</h1>
+            <div class="request-list">
+                {% for request in data %}
+                <div class="request-item">
+
+                    <p><strong>Tutor Name:</strong> {{ request.tname }}</p>
+                    <p><strong>Subject:</strong> {{ request.tsubject }}</p>
+                    <p><strong>Address:</strong> {{ request.taddress }}</p>
+                    {% if request.status == "Accepted By Tutor" %}
+                    <p><strong>Mobile:</strong> {{ request.tmobile }}</p>
+                    {% endif %}
+                    <p><strong>Status:</strong> <span class="status-{{ request.status|lower }}">{{ request.status }}</span></p>
+                </div>
+                {% empty %}
+                <p style="text-align: center; color: var(--text-color);">No requests found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

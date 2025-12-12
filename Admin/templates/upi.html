@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
+        <!-- UPI Image -->
+        <div class="flex justify-center mb-4">
+            <img src="{{image}}" alt="UPI QR Code" class="w-48 h-48">
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="text-center mb-6">
+                <h2 class="text-xl font-semibold text-gray-800">Course Details</h2>
+                <p class="text-gray-600 mt-2"><span class="font-medium">Course ID:</span> {{ course.cid }}</p>
+                <p class="text-gray-600"><span class="font-medium">Course Name:</span> {{ course.cname }}</p>
+                <p class="text-gray-600"><span class="font-medium">Address:</span> {{ course.address }}</p>
+                <p class="text-gray-600"><span class="font-medium">Cost:</span> ₹{{ course.cost }}</p>
+                <p class="text-gray-600"><span class="font-medium">Duration:</span> {{ course.duration }}</p>
+                <p class="text-gray-600"><span class="font-medium">Start Date:</span> {{ course.startDate|date:"F d, Y" }}</p>
+                <p class="text-gray-600"><span class="font-medium">End Date:</span> {{ course.endDate|date:"F d, Y" }}</p>
+            </div>
+            
+     
+        <!-- Course Details -->
+
+        <!-- Confirm Payment Button -->
+        <div class="flex justify-center">
+            <button class="bg-blue-600 text-white font-semibold py-2 px-4 rounded hover:bg-blue-700 transition duration-200" type="submit">
+                Confirm your Payment
+            </button>
+        </div>
+    </form>
+    </div>
+</body>
+</html>

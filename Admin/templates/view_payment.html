@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+            font-family: 'Inter', 'Roboto', sans-serif;
+            background-color: #e0f2fe; /* Light blue background */
+            color: #1e3a8a; /* Darker blue for text */
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background: linear-gradient(180deg, #60a5fa, #3b82f6); /* Light blue gradient */
+            color: white;
+            transition: transform 0.3s ease-in-out;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 1000;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: #3b82f6; /* Slightly darker light blue */
+            font-weight: 600;
+            font-size: 1.6rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+
+        #sidebar ul li a {
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none; /* Remove underline */
+            transition: background 0.2s ease, padding-left 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        #sidebar ul li a i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        #sidebar ul li a:hover,
+        #sidebar ul li a.active {
+            background: #bfdbfe; /* Very light blue for hover/active */
+            padding-left: 25px;
+            color: #1e3a8a;
+            text-decoration: none; /* Ensure no underline on hover/active */
+            transform: scale(1.02);
+        }
+
+        #sidebar ul li a::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: -120px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #60a5fa; /* Light blue tooltip */
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            z-index: 1001;
+        }
+
+        #sidebar ul li a:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Content */
+        #content {
+            width: 100%;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            margin: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease-in-out;
+            background-image: linear-gradient(45deg, #e0f2fe 25%, #dbeafe 25%, #dbeafe 50%, #e0f2fe 50%, #e0f2fe 75%, #dbeafe 75%); /* Light blue pattern */
+            background-size: 4px 4px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #content h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1e3a8a; /* Darker blue for headings */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Navbar */
+        nav.navbar {
+            background: linear-gradient(90deg, #60a5fa, #bfdbfe); /* Light blue gradient */
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-brand h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            transition: transform 0.2s ease;
+        }
+
+        .navbar-brand h1:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            color: #dbeafe; /* Very light blue for icon */
+        }
+
+        .btn-primary {
+            background-color: #60a5fa; /* Light blue button */
+            border-color: #60a5fa;
+            padding: 12px 24px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            text-decoration: none; /* Remove underline for logout button */
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+            border-color: #3b82f6;
+            transform: scale(1.05);
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+
+        #sidebarCollapse {
+            background-color: #60a5fa; /* Light blue button */
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #sidebarCollapse:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+            transform: scale(1.05);
+        }
+
+        /* Table Styling */
+        .table-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #d1d5db;
+            word-wrap: break-word;
+        }
+
+        th {
+            background-color: #60a5fa; /* Light blue header */
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #1e3a8a; /* Darker blue for text */
+            background-color: #dbeafe; /* Light blue cell background */
+        }
+
+        tbody tr:hover {
+            background-color: #bfdbfe; /* Very light blue on hover */
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .status-success {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .status-failed {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .status-pending {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-success-sm {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-success-sm:hover {
+            background-color: #0d9e6e;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger-sm {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger-sm:hover {
+            background-color: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* No Records Message */
+        .no-records {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #1e3a8a;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #60a5fa; /* Light blue spinner */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            z-index: 1002;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-250px);
+                position: fixed;
+                height: 100vh;
+                z-index: 1000;
+            }
+
+            #sidebar.active {
+                transform: translateX(0);
+            }
+
+            #content {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .table-container {
+                margin: 20px 0;
+                padding: 15px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            #sidebarCollapse {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0"></div>
+                <a href="{% url 'custom_logout' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block">Logout</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <div class="wrapper">
+        <!-- Sidebar Start -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="{% url 'add_course' %}" data-tooltip="Add a new course"><i class="fas fa-plus-circle mr-2"></i>Add Course</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_course' %}" data-tooltip="View all courses"><i class="fas fa-eye mr-2"></i>View Course</a>
+                </li>
+                <li>
+                    <a href="{% url 'add_quiz' %}" data-tooltip="Create new quizzes"><i class="fas fa-question-circle mr-2"></i>Add Quizzes</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_results' %}" data-tooltip="Check student performance"><i class="fas fa-chart-line mr-2"></i>View Student Results</a>
+                </li>
+                <li>
+                    <a href="/listOfTutor" data-tooltip="Check student performance"><i class="fas fa-chart-line"></i>Tutors</a>
+                </li>
+                <li>
+                    <a href="{% url 'view_payment' %}" data-tooltip="Review payment details" class="active"><i class="fas fa-dollar-sign mr-2"></i>View Payments</a>
+                </li>
+            </ul>
+        </nav>
+        <!-- Sidebar End -->
+
+        <!-- Page Content Start -->
+        <div id="content">
+            <button type="button" id="sidebarCollapse" class="btn btn-primary d-block d-lg-none mb-4">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="loading-spinner"></div>
+            <h2>All Student Payments</h2>
+            <!-- Table Container Start -->
+            <div class="table-container">
+                {% if result %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Course</th>
+                            <th>Payment Method</th>
+                            <th>Card/UPI Details</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in result %}
+                        <tr>
+                            <td>{{ payment.user }}</td>
+                            <td>{{ payment.course }}</td>
+                            <td>
+                                {% if payment.payment_method == "credit_card" %}    
+                                Card Payment    
+                                {% else %}
+                                    UPI
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if payment.card_number %}
+                                    **** **** **** {{ payment.card_number|slice:"-4:" }}
+                                {% else %}
+                                    {{ payment.upi_id|default:"N/A" }}
+                                {% endif %}
+                            </td>
+                            <td>₹ {{ payment.cost|default:"0.00" }}</td>
+                            <td>
+                                {% if payment.status == "completed" or payment.status == "success" %}
+                                    <span class="status-badge status-success">Success</span>
+                                {% elif payment.status == "failed" %}
+                                    <span class="status-badge status-failed">Failed</span>
+                                {% else %}
+                                    <span class="status-badge status-pending">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ payment.date }}</td>
+                            <td>
+                                {% if payment.payment_method != "credit_card" and payment.status != "success" and payment.status != "failed" %}
+                                
+                                {% if payment.status == "Pending" %}
+                                <div class="action-buttons">
+                                    <button class="btn-success-sm" onclick='confirmAction("{{ payment.id }}", "success")'>
+                                        <i class="fas fa-check"></i> Success
+                                    </button>
+                                    <button class="btn-danger-sm" onclick='confirmAction("{{ payment.id }}", "failed")'>
+                                        <i class="fas fa-times"></i> Failed
+                                    </button>
+                                </div>
+                                {% else %}
+                                <span class="text-muted">No actions</span>
+                                {% endif %}
+                                {% else %}
+                                <span class="text-muted">No actions</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="no-records">No payment records found.</p>
+                {% endif %}
+            </div>
+            <!-- Table Container End -->
+        </div>
+        <!-- Page Content End -->
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="confirmation-modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure you want to mark this payment as successful?</p>
+            <div class="modal-actions">
+                <button id="confirmActionBtn" class="btn-success-sm" style="padding: 8px 20px;">
+                    <i class="fas fa-check"></i> Confirm
+                </button>
+                <button id="cancelActionBtn" class="btn-danger-sm" style="padding: 8px 20px;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery, Popper.js, Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDuMxtL47ImkLk+O1poLLdX5U1pEODtQYfhFLrN+69iJFqgzP1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B5cddQ1PZEKxOEAOS1XZMF7mE5lz7FwCqI1mOGw2s0gn9dIccI0xZrCjgPd3E7Bj" crossorigin="anonymous"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Sidebar toggle
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+                $('#content').toggleClass('active');
+            });
+
+            // Add active class to sidebar links on click
+            $('#sidebar ul li a').on('click', function () {
+                $('#sidebar ul li a').removeClass('active');
+                $(this).addClass('active');
+                $('.loading-spinner').fadeIn(200).delay(500).fadeOut(200);
+            });
+
+            // Auto-collapse sidebar on mobile view
+            if ($(window).width() <= 768) {
+                $('#sidebar').addClass('active');
+            }
+
+            // Handle window resize for responsive sidebar
+            $(window).on('resize', function () {
+                if ($(window).width() > 768) {
+                    $('#sidebar').removeClass('active');
+                    $('#content').removeClass('active');
+                }
+            });
+
+            // Simulate page load animation
+            $('#content').css('opacity', 0).animate({ opacity: 1 }, 500);
+        });
+
+        // Payment status change functionality
+        let currentPaymentId = null;
+        let currentAction = null;
+
+        function confirmAction(paymentId, action) {
+            currentPaymentId = paymentId
+            currentAction = action;
+            const modal = document.getElementById('confirmationModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            if (action === 'success') {
+                modalTitle.textContent = 'Confirm Successful Payment';
+                modalMessage.textContent = 'Are you sure you want to mark this payment as successful? This action cannot be undone.';
+            } else {
+                modalTitle.textContent = 'Confirm Failed Payment';
+                modalMessage.textContent = 'Are you sure you want to mark this payment as failed? This action cannot be undone.';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', function() {
+            if (currentPaymentId && currentAction) {
+                fetch(`updateString/?id=${currentPaymentId}&action=${currentAction}`).then(view=>view.json()).then(point=>{
+                    alert(point.type)
+                })
+            }
+        });
+
+        document.getElementById('cancelActionBtn').addEventListener('click', function() {
+            document.getElementById('confirmationModal').style.display = 'none';
+            currentPaymentId = null;
+            currentAction = null;
+        });
+    </script>
+</body>
+</html>

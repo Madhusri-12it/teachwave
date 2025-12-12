@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Secure Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-blue: #3498db;
+            --admin-dark: #2c3e50;
+            --admin-light: #ecf0f1;
+            --admin-accent: #e74c3c;
+            --admin-success: #2ecc71;
+            --admin-warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--admin-dark) 0%, var(--admin-blue) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .login-container {
+            position: relative;
+            width: 420px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            z-index: 1;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .login-header {
+            background: var(--admin-dark);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+            font-weight: 300;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: pulse 8s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-form {
+            padding: 30px;
+            background: white;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+            animation: slideIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .input-group:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .input-group:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--admin-dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--admin-blue);
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--admin-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+
+        .input-group input:focus+i {
+            color: var(--admin-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: var(--admin-dark);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--admin-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+            animation: slideIn 0.6s ease-out 0.7s forwards;
+            opacity: 0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover::after {
+            left: 100%;
+        }
+
+        .security-notice {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #95a5a6;
+            animation: fadeIn 1s ease-out 1s forwards;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .error-message {
+            color: var(--admin-accent);
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
+            height: 20px;
+            animation: shake 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-5px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        .admin-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: white;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .back-button {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: white;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .back-button:active {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(1px);
+        }
+
+        .content {
+            margin-top: 80px;
+            padding: 20px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Two-factor auth section */
+        .two-factor-section {
+            display: none;
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        /* Session timeout warning */
+        .session-warning {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--admin-warning);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .session-warning.show {
+            bottom: 30px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .login-container {
+                width: 90%;
+                margin: 0 auto;
+            }
+
+            .login-header {
+                padding: 20px;
+            }
+
+            .login-form {
+                padding: 20px;
+            }
+
+            .back-button {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Accessibility focus styles */
+        input:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--admin-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="back-button" onclick="window.location.href='/'">
+        <i class="fas fa-arrow-left"></i> Index
+    </button>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <i class="fas fa-shield-alt admin-icon"></i>
+            <h1>ADMIN PORTAL</h1>
+            <p>Restricted Access • Authorized Personnel Only</p>
+        </div>
+
+        <form class="login-form" action="login" method="post" id="adminLoginForm">
+            {% csrf_token %}
+            <input type="hidden" name="type" value="admin">
+            <div class="input-group">
+                <label for="admin-email">Administrator Email</label>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="email" id="admin-email" name="email" required placeholder="admin@example.com"
+                        autocomplete="username">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="admin-password">Security Key</label>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="admin-password" name="password" required placeholder="••••••••"
+                        autocomplete="current-password">
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <!-- Two-factor authentication section (hidden by default) -->
+            <div class="input-group two-factor-section" id="twoFactorSection">
+                <label for="two-factor-code">Two-Factor Code</label>
+                <div class="input-field">
+                    <i class="fas fa-mobile-alt"></i>
+                    <input type="text" id="two-factor-code" name="two_factor_code" placeholder="6-digit code"
+                        maxlength="6">
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <button type="submit" class="login-btn" id="loginButton">
+                <span>SECURE LOGIN</span>
+                <div class="spinner" id="spinner"></div>
+            </button>
+
+            <div class="security-notice">
+                <i class="fas fa-lock"></i> <span>All access is logged and monitored</span>
+            </div>
+        </form>
+    </div>
+
+    <!-- Session timeout warning -->
+    <div class="session-warning" id="sessionWarning">
+        <i class="fas fa-clock"></i>
+        <span>Your session will expire in 2 minutes due to inactivity</span>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100 + 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                const opacity = Math.random() * 0.5 + 0.3;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.opacity = opacity;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('admin-password');
+            const icon = this;
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form submission with animation
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            const errorElement = document.getElementById('errorMessage');
+            const loginButton = document.getElementById('loginButton');
+            const spinner = document.getElementById('spinner');
+
+            // Simple validation
+            if (!email || !password) {
+                showError('<i class="fas fa-exclamation-circle"></i> Please enter both email and password');
+                return;
+            }
+
+            // Show loading spinner
+            loginButton.disabled = true;
+            spinner.style.display = 'block';
+            loginButton.querySelector('span').textContent = 'AUTHENTICATING';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // For demo purposes, check for specific credentials
+                if (email === 'admin@gmail.com' && password === 'admin') {
+
+                    setTimeout(() => {
+                        window.location.href = '/admin';
+                    }, 1000);
+                } else {
+                    showError('<i class="fas fa-exclamation-circle"></i> Invalid credentials');
+                    loginButton.disabled = false;
+                    spinner.style.display = 'none';
+                    loginButton.querySelector('span').textContent = 'SECURE LOGIN';
+                }
+            }, 1500);
+        });
+
+        function handleTwoFactorSubmit(e) {
+            e.preventDefault();
+
+            const code = document.getElementById('two-factor-code').value;
+            const loginButton = document.getElementById('loginButton');
+            const spinner = document.getElementById('spinner');
+
+            if (!code || code.length !== 6) {
+                showError('<i class="fas fa-exclamation-circle"></i> Please enter a valid 6-digit code');
+                return;
+            }
+
+            // Show loading spinner
+            loginButton.disabled = true;
+            spinner.style.display = 'block';
+            loginButton.querySelector('span').textContent = 'VERIFYING';
+
+            // Simulate 2FA verification
+
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.innerHTML = message;
+            errorElement.style.height = 'auto';
+            errorElement.style.padding = '10px 0';
+
+            setTimeout(() => {
+                errorElement.innerHTML = '';
+                errorElement.style.height = '20px';
+                errorElement.style.padding = '0';
+            }, 3000);
+        }
+
+        // Session timeout simulation
+        let inactivityTimer;
+        const sessionWarning = document.getElementById('sessionWarning');
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+
+            // Hide warning if visible
+            sessionWarning.classList.remove('show');
+
+            // Set new timer (5 minutes for demo)
+            inactivityTimer = setTimeout(() => {
+                // Show warning 2 minutes before timeout
+                sessionWarning.classList.add('show');
+
+                // Final timeout after warning
+                setTimeout(() => {
+                    // In a real app, you would log the user out
+                    showError('<i class="fas fa-clock"></i> Session expired. Please login again.');
+                    sessionWarning.classList.remove('show');
+                }, 120000); // 2 minutes
+            }, 180000); // 3 minutes
+        }
+
+        // Track user activity
+        ['mousemove', 'keydown', 'click'].forEach(event => {
+            document.addEventListener(event, resetInactivityTimer);
+        });
+
+        // Initialize particles and timer when page loads
+        window.addEventListener('load', () => {
+            createParticles();
+            resetInactivityTimer();
+
+            // Focus on email field
+            document.getElementById('admin-email').focus();
+        });
+
+        // Responsive adjustments
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 480) {
+                document.querySelector('.login-container').style.width = '90%';
+            } else {
+                document.querySelector('.login-container').style.width = '420px';
+            }
+        });
+    </script>
+</body>
+
+</html>

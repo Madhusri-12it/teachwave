@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #60a5fa; /* Light blue for primary actions */
+            --secondary-color: #1e40af; /* Darker blue for backgrounds */
+            --accent-color: #000000; /* Black replacing yellow for highlights */
+            --text-color: #1f2937; /* Dark gray for text */
+            --light-bg: #f0f9ff; /* Very light blue background */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand h1 {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .jumbotron {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 3rem 1rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .quiz-form {
+            text-align: center;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .quiz-header {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--white);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select {
+            padding: 12px;
+            font-size: 1rem;
+            color: var(--text-color);
+            background-color: var(--white);
+            border: 1px solid var(--primary-color);
+            border-radius: 6px;
+            width: 100%;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus {
+            border-color: var(--secondary-color);
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #3b82f6; /* Slightly darker light blue */
+        }
+
+        .a2 {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .question {
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 20px 0 10px;
+            text-align: left;
+        }
+
+        .answer-option {
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        .answer-option input[type="radio"] {
+            accent-color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .answer-option label {
+            color: var(--text-color);
+            font-weight: 400;
+        }
+
+        .result {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333; /* Slightly lighter black for hover */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{% url 'home' %}" class="nav-item nav-link">Home</a>
+                    <a href="{% url 'courses' %}" class="nav-item nav-link">Courses</a>
+                    <a href="{% url 'get_quiz' %}" class="nav-item nav-link active">Quiz</a>
+                      <a href="{% url 'tutor_view' %}" class="nav-item nav-link">Tutor</a>
+                <a href="/requestsPoint" class="nav-item nav-link">Requests</a>
+   <a href="/paymentsView" class="nav-item nav-link">Payments</a>
+
+                    <a href="{% url 'recommend' %}" class="nav-item nav-link">Recommendation</a>
+                </div>
+                <a href="{% url 'custom_logout' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block">Logout</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Quiz Selection and Display -->
+    <div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom" style="margin-bottom: 90px;">
+        <div class="quiz-form">
+            <h1 class="quiz-header">Select a Quiz</h1>
+
+            <form method="post" action="{% url 'get_quiz' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="quiz_id">Choose a quiz:</label>
+                    <select name="quiz_id" id="quiz_id" required>
+                        <option value="" disabled selected>Select a quiz</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if selected_quiz and selected_quiz.id == category.id %}selected{% endif %}>{{ category.category_name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">View Quiz</button>
+                </div>
+            </form> 
+            <div class="a2">
+                {% if selected_quiz %}
+                    <h2 class="quiz-header">Quiz: {{ selected_quiz.category_name }}</h2>
+                    <h3 class="quiz-header">Questions</h3>
+                    <form method="post" action="{% url 'get_quiz' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="selected_quiz_id" value="{{ selected_quiz.id }}">
+                        <ul>
+                            {% for question_data in questions_with_answers %}
+                                <li>
+                                    <p class="question">{{ question_data.question.question }}</p>
+                                    <div class="answer-options">
+                                        {% for answer in question_data.answers %}
+                                            <div class="answer-option">
+                                                <input type="radio" name="question_{{ question_data.question.id }}" value="{{ answer.id }}" id="answer_{{ answer.id }}">
+                                                <label for="answer_{{ answer.id }}">{{ answer.answer }}</label>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <button type="submit">Submit Answers</button>
+                    </form>
+                {% endif %}
+            </div>
+            {% if result %}
+                <div class="result">
+                    You got {{ result.correct }} out of {{ result.total }} correct!
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

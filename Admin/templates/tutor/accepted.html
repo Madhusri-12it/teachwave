@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .table-header {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .table-row:hover {
+            background-color: #f1f5f9;
+        }
+
+        .accept-btn {
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .accept-btn:hover {
+            background-color: #15803d;
+        }
+
+        .nav-btn {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            background-color: #1e40af;
+        }
+
+        .nav-btn.active {
+            background-color: #1e40af;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-btn {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow">
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <h1 class="text-3xl font-bold text-gray-900">Tutor Dashboard</h1>
+                <p class="mt-1 text-sm text-gray-600">Manage your class requests</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white shadow mt-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex space-x-4">
+                        <button id="pending-btn"
+                            class="nav-btn bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium "
+                            onclick="window.location.href='/pendingRequest'">Pending</button>
+                        <button id="accepted-btn"
+                            class="nav-btn bg-gray-200 text-gray-900 px-4 py-2 rounded-md text-sm font-medium active">Accepted</button>
+                    </div>
+                    <button id="logout-btn"
+                        class="logout-btn bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                        onclick="window.location.href='/custom_logout'">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+                <div class="px-4 py-5 sm:px-6">
+                    <h2 class="text-lg font-medium text-gray-900">Class Requests</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Request ID
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Student
+                                    Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Mobile</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Subject
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                            </tr>
+                            {% for i in data %}
+                            <tr>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.id}}</td>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.uname}}
+                                </td>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.uemail}}
+                                </td>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.umobile}}
+                                </td>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.tsubject}}
+                                </td>
+                                <td class="px-6 py-4 text-white whitespace-nowrap text-sm text-gray-900">{{i.status}}
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+                        </thead>
+                        <tbody id="requests-table" class="bg-white divide-y divide-gray-200">
+                            <!-- Rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+
+        // Function to handle accept request (replace with actual API call)
+        function acceptRequest(requestId) {
+            // Simulate API call to update status
+            fetch('/api/accept-request/' + requestId, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Include CSRF token if required
+                },
+                body: JSON.stringify({ status: 'Accepted' })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert('Request ' + requestId + ' accepted!');
+                    // Update request status in local data
+                    const updatedRequests = requests.map(request =>
+                        request.id === requestId ? { ...request, status: 'Accepted' } : request
+                    );
+                    // Refresh table based on current filter
+                    const activeFilter = document.getElementById('pending-btn').classList.contains('active') ? 'Pending' : 'Accepted';
+                    populateTable(updatedRequests.filter(request => request.status === activeFilter));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to accept request.');
+                });
+        }
+
+        // Function to handle logout (replace with actual Django logout API call)
+        function handleLogout() {
+            // Simulate API call to logout
+            fetch('/api/logout/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Include CSRF token if required
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Logged out successfully!');
+                        window.location.href = '/login'; // Redirect to login page
+                    } else {
+                        throw new Error('Logout failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to log out.');
+                });
+        }
+
+        // Function to filter requests by status
+        function filterRequests(status) {
+            const filteredRequests = requests.filter(request => request.status === status);
+            populateTable(filteredRequests);
+            // Update active button
+            document.getElementById('pending-btn').classList.toggle('active', status === 'Pending');
+            document.getElementById('accepted-btn').classList.toggle('active', status === 'Accepted');
+        }
+
+        // Event listeners for navigation buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial table population with Pending requests
+            filterRequests('Pending');
+
+            // Navigation button event listeners
+            document.getElementById('pending-btn').addEventListener('click', () => filterRequests('Pending'));
+            document.getElementById('accepted-btn').addEventListener('click', () => filterRequests('Accepted'));
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+        });
+    </script>
+</body>
+
+</html>

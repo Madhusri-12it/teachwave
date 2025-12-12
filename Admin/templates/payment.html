@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeachWave - Payment</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        .a1 {
+            text-align: center;
+        }
+        .btn-register {
+            background-color: #f00a0af1; /* Green color for Register button */
+            color: whitesmoke;
+        }
+        .btn-login {
+            background-color: #07c284f5; /* Blue color for Login button */
+            color: whitesmoke;
+        }
+        .center-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .btn-primary {
+            width: 30%;
+            padding: 10px;
+        }
+        nav {
+            background-color: lightblue;
+        }
+        .payment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .payment-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .payment-form .form-group {
+            margin-bottom: 15px;
+        }
+        .payment-form .form-group label {
+            font-weight: bold;
+        }
+        .payment-form .form-control {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .payment-form .btn-submit {
+            background-color: #07c284;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payment-form .btn-submit:hover {
+            background-color: #05a574;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-book-reader mr-3"></i>TeachWave</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{% url 'home' %}" class="nav-item nav-link ">Home</a>
+                    <a href="{% url 'courses' %}" class="nav-item nav-link">Courses</a>
+                    <a href="{% url 'get_quiz' %}" class="nav-item nav-link">Quiz</a>
+                    <a href="{% url 'recommend' %}" class="nav-item nav-link">Recommendation</a>
+                    
+                </div>
+                <a href="{% url 'custom_logout' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block">Logout</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Payment Form Start -->
+    <div class="payment-form">
+        <h2>Course Payment</h2>
+        <h3 style="color: #07c284;">{{result_message}}</h3>
+        <form method="POST" action="{% url 'payment' course.cid %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="course_name">Course Name</label>
+                <input type="text" class="form-control" id="course_name" name="course_name" value="{{ course.cname }}" readonly>
+            </div>
+            <div class="form-group">
+                <label for="course_id">Course ID</label>
+                <input type="text" class="form-control" id="course_id" name="course_id" value="{{ course.cid }}" readonly>
+            </div>
+            <div class="form-group">
+                <label for="cost">Cost</label>
+                <input type="text" class="form-control" id="cost" name="cost" value="{{ course.cost }}" readonly>
+            </div>
+            <div class="form-group">
+                <label for="payment_method">Payment Method</label>
+                <select class="form-control" id="payment_method" name="payment_method" required>
+                    <option value="credit_card">Credit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="bank_transfer">Bank Transfer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="card_number">Card Number (If paying by Credit Card)</label>
+                <input type="text" class="form-control" id="card_number" name="card_number" placeholder="Enter your card number">
+            </div>
+            <div class="form-group">
+                <label for="card_expiry">Card Expiry Date</label>
+                <input type="date" class="form-control" id="card_expiry" name="card_expiry" placeholder="MM/YY">
+            </div>
+            <div class="form-group">
+                <label for="cvv">CVV (If paying by Credit Card)</label>
+                <input type="text" class="form-control" id="cvv" name="cvv" placeholder="Enter your CVV">
+            </div>
+
+            <button type="submit" class="btn-submit">Pay Now</button>
+        </form>
+    </div>
+    <!-- Payment Form End -->
+
+</body>
+
+</html>
